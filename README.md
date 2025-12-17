@@ -1,79 +1,170 @@
+
 # CostIQ - AI Restaurant Intelligence 🥗📊
 
-![React](https://img.shields.io/badge/React-18-blue?logo=react&style=for-the-badge)
+![React](https://img.shields.io/badge/React-19-blue?logo=react&style=for-the-badge)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript&style=for-the-badge)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.0-38bdf8?logo=tailwindcss&style=for-the-badge)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38bdf8?logo=tailwindcss&style=for-the-badge)
 ![Gemini AI](https://img.shields.io/badge/Google%20Gemini-2.5%20Flash-8e75b2?logo=google&style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-> **A modern, AI-powered SaaS dashboard for multi-outlet restaurant management, expense tracking, and cost intelligence.**
+> **A modern, AI-powered SaaS operating system for multi-outlet restaurant management, expense tracking, and cost intelligence.**
+
+---
+
+## 🔐 Demo Credentials
+
+Use the following credentials to access the application in different roles:
+
+| Role | Email | Password | Access Level |
+|------|-------|----------|--------------|
+| **Owner (Admin)** | `owner@costiq.com` | `password` | **Full Access**: Settings, Financial Reports, All Outlets, User Management. |
+| **Manager (Staff)** | `staff@costiq.com` | `password` | **Restricted Access**: Operations, Inventory, Shift Logs. (No Settings). |
 
 ---
 
 ## 🚀 Live Demo
 
 <!-- Replace this link with your deployed application URL -->
-[**View Live Demo**](https://your-deployment-url.com)
+[**View Live Demo**](https://costiq-demo.vercel.app)
 
 ---
 
 ## 📸 Dashboard Preview
 
-<!-- Upload a high-quality GIF of your dashboard here and replace the src -->
 <div align="center">
-  <img src="https://placehold.co/1200x600/1e293b/ffffff?text=Upload+Dashboard+Walkthrough+GIF+Here" alt="CostIQ Dashboard" width="100%" style="border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+  <img src="https://placehold.co/1200x600/1e293b/ffffff?text=CostIQ+Dashboard+Overview" alt="CostIQ Dashboard" width="100%" style="border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
 </div>
 
 ---
 
-## ✨ Key Features
+## ✨ Features & Capabilities
 
-CostIQ combines modern UI/UX with the power of Generative AI to simplify restaurant finances.
+CostIQ transforms raw financial data into actionable insights using Google's **Gemini 2.5 Flash** model.
 
-### 1. 🧠 AI Cost Intelligence
-Powered by **Google Gemini 2.5 Flash**, CostIQ analyzes your spending patterns to detect anomalies, forecast budget overruns, and suggest strategic savings.
+### 🧠 AI-Powered Intelligence
+*   **Context-Aware Chat Assistant**: A floating, glassmorphic chatbot that knows your specific business context (Expenses, Menu, Staff) and answers operational questions in real-time.
+*   **Smart Document Parser**: Upload receipts, invoices, or bills (PDF, JPEG, PNG). The AI automatically extracts vendors, dates, line items, and tax information.
+*   **Voice-to-Action Logs**: Managers can dictate shift notes. The AI transcribes the audio, summarizes the shift, and extracts actionable to-do lists.
+*   **Auto-Anomaly Detection**: Automatically flags unusual price spikes in ingredients or labor costs compared to historical averages.
+*   **Inventory Forecasting**: Predicts stock run-outs based on consumption patterns and suggests re-order quantities.
 
-| Cost Anomalies | AI Chat Assistant |
-| :---: | :---: |
-| <img src="https://placehold.co/600x400/indigo/white?text=Anomaly+Detection+Card" alt="AI Anomalies" width="100%"> | <img src="https://placehold.co/600x400/4f46e5/white?text=AI+Business+Chatbot" alt="AI Chatbot" width="100%"> |
-| *Auto-detects price spikes in ingredients* | *Ask natural language questions about your data* |
+### 📊 Comprehensive Operations
+*   **Menu Engineering Matrix**: Visual scatter plot analysis identifying "Stars", "Plowhorses", "Puzzles", and "Dogs" to optimize profitability.
+*   **Multi-Outlet Management**: Centralized leaderboard to compare health scores, revenue, and efficiency across unlimited locations.
+*   **Staff & HR**: Visual shift scheduling, attendance tracking, and performance metrics.
+*   **Financial Reports**: Real-time P&L analysis, breakdown by category, and operating leverage insights.
 
-### 2. 🧾 Digital Expenses & Receipts
-Drag-and-drop receipt management with a glassmorphic UI. View expenses in a clean data grid or a visual gallery.
-
-<div align="center">
-  <img src="https://placehold.co/1000x400/f5f5f4/333?text=Expense+Management+UI" alt="Expenses" width="100%">
-</div>
-
-### 3. 🏪 Multi-Outlet Management
-Seamlessly switch between different restaurant branches. Compare sales, expenses, and customer counts in real-time.
-
-<div align="center">
-   <img src="https://placehold.co/1000x300/white/333?text=Multi-Outlet+Cards+Grid" alt="Outlets" width="100%">
-</div>
-
-### 4. 📱 Mobile Optimized
-Fully responsive sidebar and layout. Manage your restaurant from anywhere.
+### 📂 Data Management
+*   **Universal Import**: Bulk import expenses and outlet data via CSV.
+*   **Smart Export**: Export reports, lists, and analytics to **CSV**, **PDF**, or formatted **Word Docs** for presentation.
+*   **Receipt Archives**: Digital storage for financial compliance with visual previews.
 
 ---
 
-## 🛠 Tech Stack
+## 🛠 Tech Stack & Tools
 
-*   **Frontend Framework**: [React 18](https://reactjs.org/)
-*   **Build Tool**: [Vite](https://vitejs.dev/)
-*   **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-*   **Icons**: [Lucide React](https://lucide.dev/)
-*   **Charts**: [Recharts](https://recharts.org/)
-*   **Artificial Intelligence**: [Google GenAI SDK](https://www.npmjs.com/package/@google/genai)
+### Core Architecture
+*   **Frontend Library**: React 19 (Hooks, Context API)
+*   **Language**: TypeScript 5.0 (Strict typing)
+*   **Build Tool**: Vite (implied via ESM structure)
+
+### UI & UX
+*   **Styling**: Tailwind CSS 3.4 (Utility-first)
+*   **Design System**: Custom "Magical" theme engine (Light, Grey/Stone, Ocean/Dark modes).
+*   **Icons**: Lucide React.
+*   **Data Visualization**: Recharts (Composed charts, Scatter plots, Radial bars).
+
+### Artificial Intelligence
+*   **Model**: Google Gemini 2.5 Flash.
+*   **SDK**: `@google/genai`.
+*   **Features**: Multimodal input (Text, Images, Audio/Voice), Structured JSON output, Reasoning.
+
+### Data Handling
+*   **File Processing**: Native `FileReader` API for CSV/Image parsing.
+*   **State Management**: React `useState` / `useMemo` (Local state architecture simulating a backend).
 
 ---
 
-## 🎨 Design System
+## 🔄 Project Workflow
 
-We utilize a modern **Glassmorphism** aesthetic with a configurable theme engine.
+1.  **Data Ingestion**:
+    *   **Manual**: Users enter data via forms (Add Expense, Add Employee).
+    *   **Bulk**: Users upload CSV files which are parsed client-side and mapped to internal types.
+    *   **AI Vision**: Users upload images/PDFs. Gemini Vision analyzes the visual data and returns structured JSON.
+    *   **Voice**: Users speak into the dashboard. Web Speech API captures audio, Gemini summarizes context.
 
-*   **Modes**: ☀️ Light (Cool), 🌫️ Grey (Warm), 🌙 Dark (Night).
-*   **Components**: Rounded corners (`rounded-3xl`), Backdrop filters (`backdrop-blur-xl`), and translucent layers.
+2.  **Processing & State**:
+    *   Data is normalized into TypeScript interfaces (`Expense`, `Outlet`, `Insight`).
+    *   Global state is updated, triggering re-renders of charts and tables.
+
+3.  **Analysis**:
+    *   **Local**: Math helpers calculate totals, margins, and trends.
+    *   **Remote**: High-level queries ("What are my insights?") are sent to Gemini with context payloads.
+
+4.  **Presentation**:
+    *   Data is rendered into interactive charts (Recharts) and data grids.
+    *   Insights are presented as natural language cards.
+    *   Export engines generate downloadable files (CSV/DOC/PDF) on demand.
+
+---
+
+## 📐 End-to-End Architecture
+
+```mermaid
+graph TD
+    User[User / Manager]
+    
+    subgraph "Frontend Layer (React 19)"
+        UI[User Interface]
+        State[App State / Context]
+        Router[Navigation Router]
+    end
+
+    subgraph "Input Modules"
+        CSV[CSV Parser]
+        Img[Image/PDF Handler]
+        Voice[Voice Recorder]
+        Form[Manual Forms]
+    end
+
+    subgraph "AI Layer (Google Gemini)"
+        GeminiFlash[Gemini 2.5 Flash]
+    end
+
+    subgraph "Output Modules"
+        Charts[Recharts Visualization]
+        Export[Export Engine (PDF/DOC/CSV)]
+        ChatUI[Chat Assistant]
+    end
+
+    User --> UI
+    UI --> Router
+    
+    %% Input Flows
+    UI -- "Upload File" --> CSV
+    UI -- "Upload Receipt" --> Img
+    UI -- "Speak Log" --> Voice
+    UI -- "Type Data" --> Form
+
+    %% Processing
+    CSV --> State
+    Form --> State
+    
+    Img -- "Base64 Image" --> GeminiFlash
+    Voice -- "Transcript" --> GeminiFlash
+    
+    GeminiFlash -- "Structured JSON" --> State
+    GeminiFlash -- "Analysis/Summary" --> State
+
+    %% State to Output
+    State --> Charts
+    State --> Export
+    State --> ChatUI
+    
+    %% Chat Flow
+    ChatUI -- "Context + Query" --> GeminiFlash
+    GeminiFlash -- "Answer" --> ChatUI
+```
 
 ---
 
@@ -100,7 +191,7 @@ We utilize a modern **Glassmorphism** aesthetic with a configurable theme engine
 3.  **Set up Environment Variables**
     Create a `.env` file in the root directory:
     ```env
-    VITE_GEMINI_API_KEY=your_api_key_here
+    API_KEY=your_gemini_api_key_here
     ```
 
 4.  **Run the development server**

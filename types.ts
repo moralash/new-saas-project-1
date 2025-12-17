@@ -1,13 +1,16 @@
+
 export enum AppView {
   DASHBOARD = 'DASHBOARD',
+  ANALYTICS = 'ANALYTICS',
   EXPENSES = 'EXPENSES',
   SALES = 'SALES',
-  FEEDBACK = 'FEEDBACK', // Added
-  EMPLOYEES = 'EMPLOYEES', // Added
+  FEEDBACK = 'FEEDBACK',
+  EMPLOYEES = 'EMPLOYEES',
   RECEIPTS = 'RECEIPTS',
   REPORTS = 'REPORTS',
   INSIGHTS = 'INSIGHTS',
   OUTLETS = 'OUTLETS',
+  INVENTORY = 'INVENTORY',
   SETTINGS = 'SETTINGS',
 }
 
@@ -17,6 +20,9 @@ export interface Outlet {
   id: string;
   name: string;
   location: string;
+  managerName?: string; // New
+  contactPhone?: string; // New
+  healthScore?: number; // New 0-100 operational score
   monthlySpend: number;
   monthlySales: number;
   monthlyCustomers: number;
@@ -24,15 +30,40 @@ export interface Outlet {
   status: 'active' | 'warning' | 'critical';
 }
 
+export interface ExpenseItem {
+  id: string;
+  name: string;
+  quantity: number;
+  unit: string;
+  unitPrice: number;
+  total: number;
+}
+
 export interface Expense {
   id: string;
+  invoiceNumber: string;
   date: string;
   outletId: string;
   category: string;
   description: string;
   amount: number;
-  receiptUrl?: string;
-  vendor: string;
+  tax: number;
+  supplierId: string; // Foreign Key to Supplier
+  vendor: string; // Denormalized for display
+  items: ExpenseItem[]; // Detailed line items for the receipt
+  status: 'Paid' | 'Pending' | 'Overdue';
+  paymentMethod: 'Bank Transfer' | 'Credit Card' | 'Cash';
+  receiptUrl?: string; // Optional image of physical receipt
+}
+
+export interface Supplier {
+  id: string;
+  name: string;
+  category: string;
+  address: string;
+  phone: string;
+  email: string;
+  reliability: 'High' | 'Medium' | 'Low';
 }
 
 export interface BillItem {
@@ -99,4 +130,16 @@ export interface Employee {
   lastCheckIn: string;
   attendanceRate: number; // percentage
   weeklyHours: number;
+}
+
+export interface InventoryItem {
+  id: string;
+  outletId: string; // Added field
+  name: string;
+  unit: string;
+  costPerUnit: number;
+  stockLevel: number;
+  supplierId: string;
+  minLevel?: number; // Par level
+  category?: string;
 }

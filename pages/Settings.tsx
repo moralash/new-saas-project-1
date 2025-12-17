@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { User, Lock, Bell, Globe, Save, Mail, Shield, Check, Moon, Sun, Monitor, LogOut, Users, Plus, Trash2, Edit3, Eye, EyeOff, X } from 'lucide-react';
+import { User, Lock, Bell, Globe, Save, Mail, Shield, Check, Moon, Sun, Monitor, LogOut, Users, Plus, Trash2, Edit3, Eye, EyeOff, X, Coffee } from 'lucide-react';
 import { TeamMember, Theme } from '../types';
 import { MOCK_TEAM } from '../constants';
 
@@ -62,31 +62,36 @@ export const Settings: React.FC<SettingsProps> = ({ currentTheme, setTheme, onLo
     handleSave();
   };
 
-  const ThemeOption = ({ theme, icon: Icon, label }: { theme: Theme, icon: any, label: string }) => (
+  const ThemeOption = ({ theme, icon: Icon, label, description }: { theme: Theme, icon: any, label: string, description: string }) => (
     <button 
       onClick={() => setTheme(theme)}
-      className={`flex-1 p-4 rounded-xl border flex flex-col items-center justify-center space-y-2 transition-all ${
+      className={`flex-1 p-5 rounded-2xl border flex flex-col items-center justify-center space-y-3 transition-all hover:-translate-y-1 duration-300 ${
         currentTheme === theme 
-          ? (currentTheme === 'grey' ? 'bg-[#e7e5e4] border-[#a8a29e] text-[#292524] ring-1 ring-[#a8a29e]' : 'bg-indigo-50 border-indigo-500 text-indigo-700 ring-1 ring-indigo-500')
+          ? (currentTheme === 'grey' ? 'bg-[#f5f5f4] border-[#78350f] text-[#78350f] ring-2 ring-[#78350f]/20 shadow-lg' : 'bg-indigo-50 border-indigo-500 text-indigo-700 ring-2 ring-indigo-500 shadow-lg')
           : isDark 
             ? 'bg-slate-800 border-slate-700 text-slate-400 hover:bg-slate-700'
-            : currentTheme === 'grey' ? 'bg-[#fafaf9] border-[#e7e5e4] text-[#78716c] hover:bg-[#f5f5f4]' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+            : currentTheme === 'grey' ? 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
       }`}
     >
-      <Icon size={24} className={currentTheme === theme ? (currentTheme === 'grey' ? 'text-[#44403c]' : 'text-indigo-600') : ''} />
-      <span className="font-medium text-sm">{label}</span>
+      <div className={`p-3 rounded-full ${currentTheme === theme ? 'bg-white/50' : 'bg-black/5'}`}>
+        <Icon size={24} className={currentTheme === theme ? (currentTheme === 'grey' ? 'text-[#78350f]' : 'text-indigo-600') : ''} />
+      </div>
+      <div className="text-center">
+        <span className="font-bold text-sm block">{label}</span>
+        <span className="text-xs opacity-70 mt-1 block">{description}</span>
+      </div>
     </button>
   );
 
-  const containerClass = isDark ? 'bg-slate-800 border-slate-700' : currentTheme === 'grey' ? 'bg-[#fafaf9] border-[#e7e5e4]' : 'bg-white border-slate-200';
-  const headerClass = isDark ? 'bg-slate-900/50 border-slate-700' : currentTheme === 'grey' ? 'bg-[#f5f5f4] border-[#e7e5e4]' : 'bg-slate-50/50 border-slate-100';
-  const textClass = isDark ? 'text-white' : currentTheme === 'grey' ? 'text-[#292524]' : 'text-slate-900';
+  const containerClass = isDark ? 'bg-slate-800 border-slate-700' : currentTheme === 'grey' ? 'bg-white border-[#d6d3d1] shadow-md' : 'bg-white border-slate-200';
+  const headerClass = isDark ? 'bg-slate-900/50 border-slate-700' : currentTheme === 'grey' ? 'bg-[#f5f5f4] border-[#d6d3d1]' : 'bg-slate-50/50 border-slate-100';
+  const textClass = isDark ? 'text-white' : currentTheme === 'grey' ? 'text-[#44403c]' : 'text-slate-900';
   const subTextClass = isDark ? 'text-slate-400' : currentTheme === 'grey' ? 'text-[#78716c]' : 'text-slate-500';
   const labelClass = isDark ? 'text-slate-300' : currentTheme === 'grey' ? 'text-[#57534e]' : 'text-slate-600';
   const inputClass = isDark 
     ? 'bg-slate-900 border-slate-700 text-white focus:ring-indigo-500/40' 
     : currentTheme === 'grey'
-      ? 'bg-white border-[#d6d3d1] text-[#292524] focus:ring-[#78716c]/40'
+      ? 'bg-[#f5f5f4] border-[#d6d3d1] text-[#44403c] focus:ring-[#78350f]/20'
       : 'bg-white border-slate-200 text-slate-900 focus:ring-indigo-500/20';
 
   return (
@@ -108,17 +113,17 @@ export const Settings: React.FC<SettingsProps> = ({ currentTheme, setTheme, onLo
       {/* Theme Selection */}
       <div className={`rounded-2xl border overflow-hidden shadow-sm ${containerClass}`}>
         <div className={`p-6 border-b flex items-center ${headerClass}`}>
-          <div className={`p-2 rounded-lg mr-3 ${currentTheme === 'grey' ? 'bg-[#e7e5e4] text-[#44403c]' : 'bg-indigo-100 text-indigo-600'}`}>
+          <div className={`p-2 rounded-lg mr-3 ${currentTheme === 'grey' ? 'bg-[#e7e5e4] text-[#78350f]' : 'bg-indigo-100 text-indigo-600'}`}>
              <Monitor size={20} />
           </div>
           <h2 className={`text-lg font-bold ${textClass}`}>Appearance</h2>
         </div>
         <div className="p-6">
-           <p className={`mb-4 text-sm ${subTextClass}`}>Choose your interface theme</p>
-           <div className="flex space-x-4">
-              <ThemeOption theme="light" icon={Sun} label="Light (Cool)" />
-              <ThemeOption theme="grey" icon={Monitor} label="Grey (Creamy)" />
-              <ThemeOption theme="dark" icon={Moon} label="Dark (Night)" />
+           <p className={`mb-4 text-sm font-medium ${subTextClass}`}>Choose your interface theme</p>
+           <div className="flex flex-col sm:flex-row gap-4">
+              <ThemeOption theme="light" icon={Sun} label="Crisp (Rose)" description="Clean & energetic" />
+              <ThemeOption theme="grey" icon={Coffee} label="Cafe (Coffee)" description="Warm & earthy" />
+              <ThemeOption theme="dark" icon={Moon} label="Ocean (Dark)" description="Deep & focus" />
            </div>
         </div>
       </div>
@@ -127,14 +132,14 @@ export const Settings: React.FC<SettingsProps> = ({ currentTheme, setTheme, onLo
       <div className={`rounded-2xl border overflow-hidden shadow-sm ${containerClass}`}>
         <div className={`p-6 border-b flex items-center justify-between ${headerClass}`}>
           <div className="flex items-center">
-            <div className={`p-2 rounded-lg mr-3 ${currentTheme === 'grey' ? 'bg-[#e7e5e4] text-[#44403c]' : 'bg-indigo-100 text-indigo-600'}`}>
+            <div className={`p-2 rounded-lg mr-3 ${currentTheme === 'grey' ? 'bg-[#e7e5e4] text-[#78350f]' : 'bg-indigo-100 text-indigo-600'}`}>
               <Users size={20} />
             </div>
             <h2 className={`text-lg font-bold ${textClass}`}>Team Management</h2>
           </div>
           <button 
             onClick={() => setShowAddMember(true)}
-            className={`text-sm px-3 py-1.5 rounded-lg flex items-center ${currentTheme === 'grey' ? 'bg-[#57534e] text-white hover:bg-[#44403c]' : 'bg-indigo-600 text-white hover:bg-indigo-700'}`}
+            className={`text-sm px-3 py-1.5 rounded-lg flex items-center ${currentTheme === 'grey' ? 'bg-[#78350f] text-white hover:bg-[#92400e]' : 'bg-indigo-600 text-white hover:bg-indigo-700'}`}
           >
             <Plus size={16} className="mr-1.5" />
             Add Member
@@ -182,7 +187,7 @@ export const Settings: React.FC<SettingsProps> = ({ currentTheme, setTheme, onLo
                   </div>
                 </div>
                 <div className="flex gap-3 pt-2">
-                  <button type="submit" className={`px-4 py-2 rounded-xl font-medium ${currentTheme === 'grey' ? 'bg-[#78716c] text-white' : 'bg-indigo-600 text-white hover:bg-indigo-700'}`}>
+                  <button type="submit" className={`px-4 py-2 rounded-xl font-medium ${currentTheme === 'grey' ? 'bg-[#78350f] text-white' : 'bg-indigo-600 text-white hover:bg-indigo-700'}`}>
                     Create User
                   </button>
                   <button type="button" onClick={() => setShowAddMember(false)} className={`px-4 py-2 rounded-xl font-medium ${isDark ? 'text-slate-400 hover:text-white' : 'text-slate-500 hover:bg-slate-200'}`}>
@@ -195,9 +200,9 @@ export const Settings: React.FC<SettingsProps> = ({ currentTheme, setTheme, onLo
 
           <div className="space-y-4">
              {teamMembers.map(member => (
-               <div key={member.id} className={`flex items-center justify-between p-4 rounded-xl border ${isDark ? 'bg-slate-900/50 border-slate-700' : currentTheme === 'grey' ? 'bg-[#f5f5f4] border-[#e7e5e4]' : 'bg-slate-50 border-slate-100'}`}>
+               <div key={member.id} className={`flex items-center justify-between p-4 rounded-xl border ${isDark ? 'bg-slate-900/50 border-slate-700' : currentTheme === 'grey' ? 'bg-[#f5f5f4] border-[#d6d3d1]' : 'bg-slate-50 border-slate-100'}`}>
                  <div className="flex items-center">
-                   <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold mr-4 ${isDark ? 'bg-indigo-500/20 text-indigo-300' : currentTheme === 'grey' ? 'bg-[#d6d3d1] text-[#44403c]' : 'bg-indigo-100 text-indigo-600'}`}>
+                   <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold mr-4 ${isDark ? 'bg-indigo-500/20 text-indigo-300' : currentTheme === 'grey' ? 'bg-[#e7e5e4] text-[#78350f]' : 'bg-indigo-100 text-indigo-600'}`}>
                      {member.name.charAt(0)}
                    </div>
                    <div>
@@ -230,7 +235,7 @@ export const Settings: React.FC<SettingsProps> = ({ currentTheme, setTheme, onLo
       <div className={`rounded-2xl border overflow-hidden shadow-sm ${containerClass}`}>
          <div className="p-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center space-x-6">
-                <div className={`w-20 h-20 rounded-full flex items-center justify-center text-2xl font-bold shadow-lg ${currentTheme === 'grey' ? 'bg-[#57534e] text-white' : 'bg-indigo-600 text-white'}`}>
+                <div className={`w-20 h-20 rounded-full flex items-center justify-center text-2xl font-bold shadow-lg ${currentTheme === 'grey' ? 'bg-[#78350f] text-white' : 'bg-indigo-600 text-white'}`}>
                    {accountName.charAt(0)}
                 </div>
                 <div>
