@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+google-generativeai
+python-multipart
+sqlalchemy
+python-jose[cryptography]
+passlib[bcrypt]
